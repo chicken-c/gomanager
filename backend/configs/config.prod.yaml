@@ -1,0 +1,61 @@
+app:
+  name: "GoManager"
+  env: "prod"
+  port: 8080
+  mode: "release"
+  shutdown_timeout_seconds: 15
+  cors_allow_origins:
+    - "http://localhost:8088"
+
+database:
+  driver: "mysql"
+  host: "mysql"
+  port: 3306
+  user: "gomanager"
+  password: "gomanager_prod_password"
+  dbname: "gomanager"
+  charset: "utf8mb4"
+  max_open_conns: 100
+  max_idle_conns: 20
+  conn_max_lifetime_minutes: 60
+  log_level: "warn"
+
+redis:
+  enabled: true
+  addr: "redis:6379"
+  password: ""
+  db: 0
+  pool_size: 50
+
+jwt:
+  secret: "CHANGE_ME_VIA_GM_JWT_SECRET_ENV_VAR_AT_LEAST_32_CHARS"
+  issuer: "gomanager"
+  access_expire_minutes: 120
+  refresh_expire_hours: 168
+
+log:
+  level: "info"
+  format: "json"
+  filename: "logs/gomanager.log"
+  max_size_mb: 200
+  max_backups: 14
+  max_age_days: 30
+  compress: true
+
+storage:
+  driver: "local"
+  max_size_mb: 10
+  local:
+    base_dir: "/app/uploads"
+    url_prefix: "/uploads"
+  s3:
+    endpoint: "minio:9000"
+    access_key: "minioadmin"
+    secret_key: "minioadmin"
+    bucket: "gomanager"
+    use_ssl: false
+    public_url: "http://localhost:9000/gomanager"
+
+excel:
+  max_import_rows: 1000
+  default_password: "Init@123456"

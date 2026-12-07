@@ -1,0 +1,56 @@
+app:
+  name: "GoManager-Test"
+  env: "test"
+  port: 8081
+  mode: "test"
+  shutdown_timeout_seconds: 5
+  cors_allow_origins:
+    - "*"
+
+database:
+  driver: "sqlite"
+  dsn: "file::memory:?cache=shared"
+  max_open_conns: 1
+  max_idle_conns: 1
+  conn_max_lifetime_minutes: 30
+  log_level: "silent"
+
+redis:
+  enabled: false
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 1
+  pool_size: 10
+
+jwt:
+  secret: "gomanager-test-secret-key-for-unit-tests-only!"
+  issuer: "gomanager-test"
+  access_expire_minutes: 60
+  refresh_expire_hours: 24
+
+log:
+  level: "warn"
+  format: "console"
+  filename: ""
+  max_size_mb: 10
+  max_backups: 1
+  max_age_days: 7
+  compress: false
+
+storage:
+  driver: "local"
+  max_size_mb: 10
+  local:
+    base_dir: "/tmp/gomanager_test_uploads"
+    url_prefix: "/uploads"
+  s3:
+    endpoint: ""
+    access_key: ""
+    secret_key: ""
+    bucket: ""
+    use_ssl: false
+    public_url: ""
+
+excel:
+  max_import_rows: 1000
+  default_password: "Init@123456"
